@@ -1,0 +1,51 @@
+<header class="topbar">
+  <div class="logo">Folien-Generator</div>
+  <div class="sub">Aus Text werden Folien</div>
+</header>
+
+<main class="layout">
+  <!-- Links: Eingabe -->
+  <section class="card input">
+    <h1>1. Dein Text</h1>
+    <label for="txt">Notizen, Artikel oder Stichworte einfügen</label>
+    <textarea id="txt" [value]="text()" (input)="text.set($any($event.target).value)"></textarea>
+
+    <label for="cnt">Anzahl Folien</label>
+    <select id="cnt" (change)="slideCount.set(+$any($event.target).value)">
+      <option value="5">5 Folien</option>
+      <option value="3">3 Folien</option>
+    </select>
+
+    <button class="primary" (click)="generate()">Folien erstellen</button>
+  </section>
+
+  <!-- Rechts: Vorschau -->
+  <section class="card preview">
+    <h2>2. Vorschau</h2>
+
+    @if (current(); as s) {
+      <div class="slide-big">
+        <div class="slide-num">Folie {{ selected() + 1 }}</div>
+        <div class="slide-title">{{ s.title }}</div>
+        @for (b of s.bullets; track b) {
+          <div class="bullet">● {{ b }}</div>
+        }
+      </div>
+
+      <div class="thumbs">
+        @for (t of slides(); track $index) {
+          <button class="thumb" [class.active]="$index === selected()" (click)="select($index)">
+            {{ t.title }}
+          </button>
+        }
+      </div>
+
+      <div class="actions">
+        <button class="secondary" (click)="generate()">Neu generieren</button>
+        <button class="download" (click)="downloadPptx()">Als PowerPoint herunterladen (.pptx)</button>
+      </div>
+    } @else {
+      <p class="empty">Noch keine Folien. Text einfügen und auf „Folien erstellen“ klicken.</p>
+    }
+  </section>
+</main>
