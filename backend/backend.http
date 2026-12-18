@@ -1,0 +1,34 @@
+@backend_HostAddress = http://localhost:5125
+
+### Folien aus Text erzeugen
+POST {{backend_HostAddress}}/api/slides
+Content-Type: application/json
+
+{
+  "text": "E-Autos werden im Alltag immer beliebter. Die Reichweite reicht für tägliche Pendelstrecken meist aus. Lange Fahrten brauchen mehr Planung. Zuhause lädt man bequem an der Wallbox. Unterwegs gibt es Schnelllader. Die Anschaffung ist teurer als beim Verbrenner. Strom und Wartung sind dafür günstiger. Für Pendler mit kurzen Strecken ist ein E-Auto ideal.",
+  "slideCount": 4
+}
+
+### Fehlerfall: leerer Text -> 400
+POST {{backend_HostAddress}}/api/slides
+Content-Type: application/json
+
+{
+  "text": "",
+  "slideCount": 3
+}
+
+### Fehlerfall: ungültige Folienanzahl -> 400
+POST {{backend_HostAddress}}/api/slides
+Content-Type: application/json
+
+{
+  "text": "Ein Satz.",
+  "slideCount": 0
+}
+
+### CORS-Preflight vom Angular-Frontend
+OPTIONS {{backend_HostAddress}}/api/slides
+Origin: http://localhost:4200
+Access-Control-Request-Method: POST
+Access-Control-Request-Headers: content-type
